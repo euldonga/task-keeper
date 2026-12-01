@@ -55,7 +55,7 @@ from sqlalchemy.orm import selectinload
 tasks = db.query(Task).options(selectinload(Task.tags)).all()
 ```
 
-`selectinload`가 없으면 응답을 직렬화할 때 각 할 일의 태그(`task.tags`)를 따로 조회해, 할 일 개수만큼 쿼리가 더 실행됩니다(N+1). 적용한 뒤에는 태그를 할 일 500개 단위로 묶어 조회하므로, 할 일이 500개 이하라면 `GET /tasks`는 SELECT 두 번으로 끝납니다.
+`selectinload`가 없으면 응답을 직렬화할 때 각 할 일의 태그(`task.tags`)를 따로 조회해, 할 일 개수만큼 쿼리가 더 실행됩니다(N+1). 적용한 뒤에는 태그를 할 일 500개 단위로 묶어 조회하므로, 할 일이 1~500개라면 `GET /tasks`는 SELECT 두 번으로 끝납니다.
 
 실제 실행되는 쿼리를 보려면 echo를 켜고 실행하세요.
 
@@ -65,7 +65,7 @@ SQLALCHEMY_ECHO=1 uv run uvicorn app.main:app
 
 `GET /tasks`를 호출하면, 할 일 목록 SELECT 뒤에 태그 SELECT가 이어지는 것을 콘솔에서 확인할 수 있습니다.
 
-이 변경이 책 3.8 실습의 작업 내용입니다. 이슈 생성부터 커밋, PR, 리뷰, 리뷰 반영까지 다섯 스킬로 처리합니다.
+`selectinload` 적용이 책 3.8 실습의 작업 내용입니다. 이슈 생성부터 커밋, PR, 리뷰, 리뷰 반영까지 다섯 스킬로 처리합니다.
 
 ## 테스트
 

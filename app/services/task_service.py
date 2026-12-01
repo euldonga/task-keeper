@@ -4,7 +4,7 @@ from app.models import Tag, Task
 
 
 def list_tasks(db: Session) -> list[Task]:
-    # 태그를 selectinload로 한 번에 가져와 N+1 쿼리를 막습니다.
+    # 태그를 selectinload로 묶어서 가져와 N+1 쿼리를 막습니다.
     return db.query(Task).options(selectinload(Task.tags)).all()
 
 
